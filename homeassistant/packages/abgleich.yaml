@@ -61,7 +61,9 @@ template:
       # Single source of truth for rooms and target bands (lo/hi in °C).
       # k = key of the statistics sensors, n = display name (must match the
       # input_select options), e = floor, p = proxy (smoke detector at the
-      # ceiling, reads high). Targets: user's working document 2026-11-22.
+      # ceiling, reads high), frei = no target band: shown, never rated (user
+      # 2026-12-05: Schlafzimmer circuits are closed, the room can't be
+      # steered). Targets: user's working document 2026-11-22.
       - name: "Abgleich Raeume"
         unique_id: abgleich_raeume
         icon: mdi:floor-plan
@@ -69,7 +71,7 @@ template:
         attributes:
           rooms: >
             {{ [
-              {'k':'schlafzimmer','n':'Schlafzimmer','e':'OG','lo':17,'hi':18,'p':false},
+              {'k':'schlafzimmer','n':'Schlafzimmer','e':'OG','lo':17,'hi':18,'p':false,'frei':true},
               {'k':'buero_gaeste','n':'Büro/Gäste','e':'OG','lo':20,'hi':21,'p':true},
               {'k':'zimmer_weiss','n':'Zimmer Weiß','e':'OG','lo':20,'hi':21,'p':true},
               {'k':'kinderzimmer','n':'Kinderzimmer Velux','e':'OG','lo':20,'hi':22,'p':false},
@@ -271,8 +273,8 @@ automation:
               {%- set v = nr[r.k] if r.k in nr else none -%}
               {%- set b = vr[r.k] if r.k in vr else none -%}
               {%- if v is number -%}
-                {%- set d = (r.lo - v) if v < r.lo else ((v - r.hi) if v > r.hi else 0) -%}
-                {%- set a = 'gruen' if d == 0 else ('gelb' if d <= 1 else 'rot') -%}
+                {%- set d = 0 if r.get('frei') else ((r.lo - v) if v < r.lo else ((v - r.hi) if v > r.hi else 0)) -%}
+                {%- set a = 'grau' if r.get('frei') else ('gruen' if d == 0 else ('gelb' if d <= 1 else 'rot')) -%}
               {%- else -%}
                 {%- set a = 'grau' -%}
               {%- endif -%}
@@ -369,7 +371,7 @@ automation:
               {%- for r in ergebnis.rows %}
               <tr{% if r.n == zielraum %} style="background:#f3f6fb;"{% endif %}>
                 <td style="{{ td }}">{{ r.e }} · {{ r.n }}{% if r.p %} <span style="color:#888;">(Rauchmelder)</span>{% endif %}</td>
-                <td style="{{ td }}color:#555;">{{ f1(r.lo) }}–{{ f1(r.hi) }}</td>
+                <td style="{{ td }}color:#555;">{{ 'frei' if r.get('frei') else f1(r.lo) ~ '–' ~ f1(r.hi) }}</td>
                 <td style="{{ td }}text-align:right;color:#555;">{{ f1(r.b) }}</td>
                 <td style="{{ td }}text-align:right;font-weight:bold;">{{ f1(r.v) }}</td>
                 <td style="{{ td }}">{{ dot(r.a) }}</td>
@@ -444,8 +446,8 @@ automation:
             {%- for r in rooms -%}
               {%- set v = nr[r.k] if r.k in nr else none -%}
               {%- if v is number -%}
-                {%- set d = (r.lo - v) if v < r.lo else ((v - r.hi) if v > r.hi else 0) -%}
-                {%- set a = 'gruen' if d == 0 else ('gelb' if d <= 1 else 'rot') -%}
+                {%- set d = 0 if r.get('frei') else ((r.lo - v) if v < r.lo else ((v - r.hi) if v > r.hi else 0)) -%}
+                {%- set a = 'grau' if r.get('frei') else ('gruen' if d == 0 else ('gelb' if d <= 1 else 'rot')) -%}
               {%- else -%}{%- set a = 'grau' -%}{%- endif -%}
               {%- set ns.rows = ns.rows + [dict(r, v=v, a=a)] -%}
             {%- endfor -%}
@@ -496,7 +498,7 @@ automation:
               {%- for r in rows %}
               <tr>
                 <td style="{{ td }}">{{ r.e }} · {{ r.n }}{% if r.p %} <span style="color:#888;">(Rauchmelder)</span>{% endif %}</td>
-                <td style="{{ td }}color:#555;">{{ f1(r.lo) }}–{{ f1(r.hi) }}</td>
+                <td style="{{ td }}color:#555;">{{ 'frei' if r.get('frei') else f1(r.lo) ~ '–' ~ f1(r.hi) }}</td>
                 <td style="{{ td }}text-align:right;font-weight:bold;">{{ f1(r.v) }}</td>
                 <td style="{{ td }}">{{ dot(r.a) }}</td>
               </tr>

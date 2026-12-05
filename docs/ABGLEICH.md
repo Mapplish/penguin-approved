@@ -27,7 +27,7 @@ viel anzeigt.
 
 | Raum | Sensor | Ziel °C | Herkunft |
 |---|---|---|---|
-| Schlafzimmer | Schlafzimmer Temperatur | 17–18 | UBA: 17; Erics Wunsch |
+| Schlafzimmer | Schlafzimmer Temperatur | frei (wird angezeigt, nicht bewertet) | Erics Entscheidung 2026-12-05: Beide Kreise (OG_01/OG_06) sind zu, der Raum wird nur über die Nachbarräume warm und lässt sich nicht steuern. Ursprünglich 17–18 (UBA: 17; Erics Wunsch) |
 | Büro/Gäste ¹ | Gästezimmer Rauchmelder | 20–21 | Erics Vorgabe „genutzt“ |
 | Zimmer Weiß ¹ | Kinderzimmer Rauchmelder | 20–21 | Erics Vorgabe „genutzt“ |
 | Kinderzimmer Velux | Baby Temperatur | 20–22 | eigene Schätzung |
@@ -49,7 +49,9 @@ Festlegung ohne externe Quelle.
 - **Ampel pro Raum:** Grün bedeutet, der Median liegt im Zielbereich. Gelb
   bedeutet bis 1 K daneben, Rot mehr als 1 K daneben. Die 1-K-Schwelle
   stammt aus der Referenzraum-Regel aus Phase 3 [Dok]. Die Farbabstufung
-  ist [eigen].
+  ist [eigen]. Räume mit Ziel „frei“ (Schlafzimmer) bekommen einen grauen
+  Punkt und zählen nie zum Fazit. Die Schlafzimmer-Grenzen weiter unten
+  (16 °C, 60 % Feuchte) gelten trotzdem weiter.
 - **Bewertungsgrundlage:** Median über 48 h bzw. Nachtwerte von 03–05 Uhr,
   nie Momentwerte [Dok]. Gemittelt wird über Messwerte, nicht über die Zeit
   [eigen; Vereinfachung].

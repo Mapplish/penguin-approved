@@ -259,10 +259,10 @@ views:
           {%- for r in state_attr('sensor.abgleich_raeume', 'rooms') or [] %}
           {%- set v = nr[r.k] if r.k in nr else none %}
           {%- if v is number %}
-          {%- set d = (r.lo - v) if v < r.lo else ((v - r.hi) if v > r.hi else 0) %}
-          {%- set a = '🟢' if d == 0 else ('🟡' if d <= 1 else '🔴') %}
+          {%- set d = 0 if r.get('frei') else ((r.lo - v) if v < r.lo else ((v - r.hi) if v > r.hi else 0)) %}
+          {%- set a = '⚪' if r.get('frei') else ('🟢' if d == 0 else ('🟡' if d <= 1 else '🔴')) %}
           {%- else %}{% set a = '⚪' %}{% endif %}
-          | {{ r.e }} · {{ r.n }}{{ ' ¹' if r.p }} | {{ r.lo }}–{{ r.hi }} | {{ (v | round(1)) if v is number else '–' }} | {{ a }} |
+          | {{ r.e }} · {{ r.n }}{{ ' ¹' if r.p }} | {{ 'frei' if r.get('frei') else r.lo ~ '–' ~ r.hi }} | {{ (v | round(1)) if v is number else '–' }} | {{ a }} |
           {%- endfor %}
 
           ¹ Rauchmelder an der Decke, zeigt eher zu viel.
