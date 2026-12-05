@@ -83,6 +83,7 @@ Jeder Schritt ist genau eine Änderung, bewertet nach 48 h (`docs/ABGLEICH.md`).
 | Nr. | Datum | Änderung | Grund | Summe danach |
 |---|---|---|---|---|
 | 1 | 2026-11-28 | OG_04 Kinderzimmer Velux 2,5 → **2,0** l/min | Raum lag 48 h im Median bei 22,6 °C, nachts bei 23,1 °C und stieg weiter (Ziel 20–22 °C). Der Rücklauf war mit 24,7 °C einer der höchsten (Analyse 21.–28.11.). | OG 9,5 · gesamt 27,3 l/min |
+| 2 | 2026-12-05 | OG_04 Kinderzimmer Velux 2,0 → **1,5** l/min | Schritt 1 hat gewirkt: Seit 28.11. Kinderzimmer −0,3 K, alle anderen Räume +0,4–1,5 K (Außen −1,3 → +8,9 °C). Der Raum lag aber weiter über dem Band: 48-h-Median 22,3 °C, nachts 22,6 °C. Sein Rücklauf war nachts mit 21,2 °C nach dem Bad der wärmste im OG. Den vorher erwogenen Schritt Küche (EG_06 1,0 → 1,5) zurückgestellt, weil die Küche bei mildem Wetter mit 20,3 °C im Band liegt. Das EG-Defizit trat nur bei Frost auf (eigene Einschätzung). | OG 9,0 · gesamt 26,8 l/min |
 
 Kontrolle der UG-Kreise am 2026-11-28: Alle Anzeiger stehen auf 0,5–0,6 l/min,
 also wie bei Stand 0. Nichts wurde nachgestellt. Der Temperaturabfall im UG
