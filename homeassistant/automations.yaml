@@ -144,23 +144,6 @@
   - delay: 00:02:00
   mode: single
   max_exceeded: silent
-- id: '1767350553660'
-  alias: Notification - Eingang geschlossen
-  description: ''
-  triggers:
-  - type: not_opened
-    device_id: 156f2f8a6de85f1680defdb7f209aa65
-    entity_id: c81f61ea388c0cd5ad540a3496efc4d9
-    domain: binary_sensor
-    trigger: device
-  conditions: []
-  actions:
-  - device_id: 5c36e49a9468cdbf3d37567c049ffde9
-    domain: mobile_app
-    type: notify
-    message: Eingang geschlossen
-    title: Eingang geschlossen
-  mode: single
 - id: '1770557446099'
   alias: Wasseralarm – Auslösen
   description: >-

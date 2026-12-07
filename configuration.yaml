@@ -23,6 +23,9 @@ recorder:
     entities:
       # dict attribute that changes with every sample of ~25 sensors
       - sensor.abgleich_aktuell_48h
+      # ebusd's own uptime counter, ticks every few seconds: ~10 % of all
+      # recorded rows (320k) with no analytical value
+      - sensor.heating_ebusd_global_uptime
     entity_globs:
       # 50 per-circuit return medians, updated every minute; only the
       # balancing mails read them (their sources are recorded anyway)
@@ -389,11 +392,6 @@ template:
 ###
 
 sensor:
-  - platform: avanza_stock
-    stock:
-      - id: 1063827
-        name: Holy Grail (A2PKXG)
-
   # method: left, not trapezoidal: sources sit at 0 for hours and then step
   # up, and trapezoidal credits (0+X)/2 over the whole idle gap — massive
   # overcount. max_sub_interval keeps totals ticking while the source is flat.
