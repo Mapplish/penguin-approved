@@ -543,11 +543,9 @@ binary_sensor:
       - binary_sensor.badezimmer_hitzemelder_test
       - binary_sensor.heizungsraum_hitzemelder_test
 
+# Top-level `mode: yaml` was removed from HA (Overview runs in storage mode);
+# card resources are managed via the UI/HACS (`.storage/lovelace_resources`).
 lovelace:
-  mode: yaml
-  resources:
-    - url: /local/community/mini-graph-card/mini-graph-card-bundle.js
-      type: module
   dashboards:
     waerme-pumpe:
       mode: yaml
