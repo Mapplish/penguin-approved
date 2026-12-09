@@ -71,7 +71,7 @@ nicht per Rohrverfolgung bestätigt, außer EG_04 = WC). Ab hier wertet
 | UG_08 | Sauna | 0,6 | **0,6** |
 | KA_01/02 | Kaminzimmer (Altkreise) | – | Drehventil unverändert |
 
-Summe: EG 12,5 + OG 10,0 + UG 4,8 = **27,8 l/min** (vorher ≈ 21). Mit den
+Summe: EG 12,5 + OG 10,5 + UG 4,8 = **27,8 l/min** (vorher ≈ 21). Mit den
 Kaminkreisen (geschätzt ca. 3 l/min) sind das ≈ 1830 l/h. Das liegt unter
 dem WP-Volumenstrom von ≈ 2050–2090 l/h, die Weiche MPS 40 fließt also
 weiter in die unkritische Richtung. Grenze: ca. 30 l/min an den Verteilern.
@@ -82,8 +82,16 @@ Jeder Schritt ist genau eine Änderung, bewertet nach 48 h (`docs/ABGLEICH.md`).
 
 | Nr. | Datum | Änderung | Grund | Summe danach |
 |---|---|---|---|---|
-| 1 | 2026-11-28 | OG_04 Kinderzimmer Velux 2,5 → **2,0** l/min | Raum lag 48 h im Median bei 22,6 °C, nachts bei 23,1 °C und stieg weiter (Ziel 20–22 °C). Der Rücklauf war mit 24,7 °C einer der höchsten (Analyse 21.–28.11.). | OG 9,5 · gesamt 27,3 l/min |
-| 2 | 2026-12-05 | OG_04 Kinderzimmer Velux 2,0 → **1,5** l/min | Schritt 1 hat gewirkt: Seit 28.11. Kinderzimmer −0,3 K, alle anderen Räume +0,4–1,5 K (Außen −1,3 → +8,9 °C). Der Raum lag aber weiter über dem Band: 48-h-Median 22,3 °C, nachts 22,6 °C. Sein Rücklauf war nachts mit 21,2 °C nach dem Bad der wärmste im OG. Den vorher erwogenen Schritt Küche (EG_06 1,0 → 1,5) zurückgestellt, weil die Küche bei mildem Wetter mit 20,3 °C im Band liegt. Das EG-Defizit trat nur bei Frost auf (eigene Einschätzung). | OG 9,0 · gesamt 26,8 l/min |
+| 1 | 2026-11-28 | OG_04 Kinderzimmer Velux 2,5 → **2,0** l/min | Raum lag 48 h im Median bei 22,6 °C, nachts bei 23,1 °C und stieg weiter (Ziel 20–22 °C). Der Rücklauf war mit 24,7 °C einer der höchsten (Analyse 21.–28.11.). | OG 10,0 · gesamt 27,3 l/min |
+| 2 | 2026-12-05 | OG_04 Kinderzimmer Velux 2,0 → **1,5** l/min | Schritt 1 hat gewirkt: Seit 28.11. Kinderzimmer −0,3 K, alle anderen Räume +0,4–1,5 K (Außen −1,3 → +8,9 °C). Der Raum lag aber weiter über dem Band: 48-h-Median 22,3 °C, nachts 22,6 °C. Sein Rücklauf war nachts mit 21,2 °C nach dem Bad der wärmste im OG. Den vorher erwogenen Schritt Küche (EG_06 1,0 → 1,5) zurückgestellt, weil die Küche bei mildem Wetter mit 20,3 °C im Band liegt. Das EG-Defizit trat nur bei Frost auf (eigene Einschätzung). | OG 9,5 · gesamt 26,8 l/min |
+| 3 | 2026-12-09 | EG_06 Küche 1,0 → **1,5** l/min | Die Küche lag schon bei +3,6 °C außen unter dem Band: 48-h-Median 19,7 °C, nachts 19,6 °C (Ziel 20–21 °C). Das EG-Defizit tritt also nicht erst bei Frost auf. Bei mildem Wetter lag sie bei ca. 20,4 °C, nach oben ist also Luft. | EG 13,0 · gesamt 27,3 l/min |
+
+**Ergebnis Schritt 2 (Stand 2026-12-09): beibehalten.** Nach 48 h war das
+Kinderzimmer unverändert (48-h-Median 22,3 °C), am 09.12. lag es mit 21,8 °C
+(nachts 21,5 °C) im Band. Einen Teil davon erklären das kältere Wetter
+(außen 8,9 → 3,6 °C) und ein kurzer Temperatursturz am 08.12. um 08:40,
+vermutlich durch Lüften. Für die Wirkung des Ventils spricht der Rücklauf
+OG_04: Er blieb fast gleich (+0,1 K), alle anderen stiegen um 0,2–1,6 K.
 
 Kontrolle der UG-Kreise am 2026-11-28: Alle Anzeiger stehen auf 0,5–0,6 l/min,
 also wie bei Stand 0. Nichts wurde nachgestellt. Der Temperaturabfall im UG
