@@ -288,25 +288,34 @@ automation:
             {%- if ns.zr == 'rot' %}{% set ns.fail = ns.fail + ['Zielraum (' ~ zielraum ~ ') mehr als 1 K neben dem Zielbereich'] %}{% endif -%}
             {%- if ns.zr == 'gelb' %}{% set ns.warn = ns.warn + ['Zielraum (' ~ zielraum ~ ') knapp neben dem Zielbereich'] %}{% endif -%}
             {%- if ns.zr == 'grau' %}{% set ns.warn = ns.warn + ['Zielraum (' ~ zielraum ~ ') ohne Messwert'] %}{% endif -%}
+            {#- Outdoor mean differs by > 2 K: spread and starts mostly follow the load,
+                not the step, so their failures only count as warnings (2026-12-13,
+                after step 1 and step 3 both got a weather-driven 'zuruecknehmen'). -#}
+            {%- set at_unsicher = vor and vor.aussen is number and nach.aussen is number and (nach.aussen - vor.aussen) | abs > 2 -%}
+            {%- set wz = ' (Außentemperatur > 2 K anders, wohl wetterbedingt)' if at_unsicher else '' -%}
             {#- Spread: distance to the 4-7 K target band must not grow by more than 0.3 K -#}
             {%- set sv = vor.spreizung if vor and vor.spreizung is number else none -%}
             {%- set sn = nach.spreizung if nach.spreizung is number else none -%}
             {%- if sv is number and sn is number -%}
               {%- set dv = [4 - sv, 0, sv - 7] | max -%}
               {%- set dn = [4 - sn, 0, sn - 7] | max -%}
-              {%- if dn > dv + 0.3 %}{% set ns.fail = ns.fail + ['Spreizung weiter vom Ziel 4–7 K entfernt'] %}{% endif -%}
+              {%- if dn > dv + 0.3 -%}
+                {%- if at_unsicher %}{% set ns.warn = ns.warn + ['Spreizung weiter vom Ziel 4–7 K entfernt' ~ wz] %}
+                {%- else %}{% set ns.fail = ns.fail + ['Spreizung weiter vom Ziel 4–7 K entfernt'] %}{% endif -%}
+              {%- endif -%}
             {%- endif -%}
             {#- Starts per day must not rise by more than max(1, 10 %) -#}
             {%- set stv = (vor.starts / 2) if vor else none -%}
             {%- set stn = nach.starts / 2 -%}
             {%- if stv is number and stn > stv + ([1, stv * 0.1] | max) -%}
-              {%- set ns.fail = ns.fail + ['Mehr Verdichterstarts pro Tag'] -%}
+              {%- if at_unsicher %}{% set ns.warn = ns.warn + ['Mehr Verdichterstarts pro Tag' ~ wz] %}
+              {%- else %}{% set ns.fail = ns.fail + ['Mehr Verdichterstarts pro Tag'] %}{% endif -%}
             {%- endif -%}
             {%- set lz = (nach.stunden / nach.starts * 60) if nach.starts > 0 else none -%}
             {%- if lz is number and lz < 10 %}{% set ns.warn = ns.warn + ['Laufzeit pro Start unter 10 min'] %}{% endif -%}
             {%- if nach.sz_min is number and nach.sz_min < 16 %}{% set ns.fail = ns.fail + ['Schlafzimmer unter 16 °C'] %}{% endif -%}
             {%- if nach.sz_rh_max is number and nach.sz_rh_max >= 60 %}{% set ns.fail = ns.fail + ['Schlafzimmer-Feuchte 60 % oder mehr'] %}{% endif -%}
-            {%- if vor and vor.aussen is number and nach.aussen is number and (nach.aussen - vor.aussen) | abs > 2 -%}
+            {%- if at_unsicher -%}
               {%- set ns.warn = ns.warn + ['Außentemperatur weicht um mehr als 2 K ab, Vergleich unsicher'] -%}
             {%- endif -%}
             {%- set spannen = namespace(t=[]) -%}

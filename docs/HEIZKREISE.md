@@ -93,6 +93,17 @@ Kinderzimmer unverändert (48-h-Median 22,3 °C), am 09.12. lag es mit 21,8 °C
 vermutlich durch Lüften. Für die Wirkung des Ventils spricht der Rücklauf
 OG_04: Er blieb fast gleich (+0,1 K), alle anderen stiegen um 0,2–1,6 K.
 
+**Ergebnis Schritt 3 (Stand 2026-12-13): beibehalten.** Die Bewertungs-Mail
+sagte „zurücknehmen“, wegen schlechterer Spreizung (3,7 → 2,9 K) und mehr
+Starts (0 → 12 in 48 h). Beides lag am Wetter: Außen war es nachher 4,2 K
+wärmer (3,6 → 7,8 °C), 10 der 12 Starts fielen auf den 10.12. bei 9,4 °C,
+danach wieder 1–2 pro Tag. Die Küche selbst war im Band (48-h-Median 19,7 →
+20,05 °C, seit 11.12. 20,3 °C, nachts 19,6 → 20,1–20,2 °C). Für die Wirkung
+des Ventils spricht der Rücklauf EG_06: +0,2 K, während die übrigen
+EG-Kreise um 0,6–1,4 K fielen. Nachts bleibt die Küche ca. 0,4 K unter dem
+Esszimmer. Ob 1,5 l/min bei Frost reichen, ist noch offen. Danach wurde die
+Bewertungsregel angepasst (`docs/ABGLEICH.md`, Außentemperatur).
+
 Kontrolle der UG-Kreise am 2026-11-28: Alle Anzeiger stehen auf 0,5–0,6 l/min,
 also wie bei Stand 0. Nichts wurde nachgestellt. Der Temperaturabfall im UG
 seit Stand 0 kommt also nicht daher, dass sich die Ventile verstellt haben.

@@ -68,7 +68,13 @@ Festlegung ohne externe Quelle.
 - **Schlafzimmer:** Unter 16 °C oder ab 60 % Luftfeuchte gilt der Schritt
   als fehlgeschlagen [Dok].
 - **Außentemperatur:** Weicht das Mittel vorher und nachher um mehr als
-  2 K ab, gibt es einen Hinweis „Vergleich unsicher“ [eigen].
+  2 K ab, gibt es einen Hinweis „Vergleich unsicher“ [eigen]. In diesem
+  Fall zählen eine schlechtere Spreizung und mehr Verdichterstarts nur
+  als Hinweis („beobachten“), nicht als Problem: Beide folgen vor allem
+  der Last, also dem Wetter, und kaum einem einzelnen Ventil [eigen;
+  eingeführt 2026-12-13, nachdem Schritt 1 und Schritt 3 deshalb
+  fälschlich „zurücknehmen“ bekamen]. Zielraum und Schlafzimmer-Grenzen
+  bleiben harte Kriterien.
 - **Spanne EG/UG:** Max. minus min. der Raum-Mediane einer Etage, nur als
   Information. Zum Vergleich: Benachbarte Räume sollen höchstens ca. 2 K
   auseinanderliegen [Dok].
