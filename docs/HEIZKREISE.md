@@ -104,6 +104,18 @@ EG-Kreise um 0,6–1,4 K fielen. Nachts bleibt die Küche ca. 0,4 K unter dem
 Esszimmer. Ob 1,5 l/min bei Frost reichen, ist noch offen. Danach wurde die
 Bewertungsregel angepasst (`docs/ABGLEICH.md`, Außentemperatur).
 
+**Zwischenstand 2026-12-18: Pause bis zum nächsten Frost.** Schritt 3 wirkt
+weiter: Küche 20,7–20,9 °C (nachts 20,6 °C), nachts nur noch ca. 0,2 K unter
+dem Esszimmer (vorher 0,4 K). Rücklauf EG_06 gegenüber EG_02 von −0,8 K
+(08.12.) auf +0,1 K. Seit 14.12. ist es mild (außen 8–10 °C), das ganze Haus
+liegt höher (Büro 22,0 °C, nachts 21,5–21,7 °C; UG alle über 18,5 °C), die
+Wärmepumpe taktet (5–15 Starts/Tag). Ein Ventilschritt wäre so nicht
+bewertbar, und eine Überwärmung des ganzen Hauses bei mildem Wetter ist ein
+Thema für Heizkurve/Wunschtemperatur, nicht für die Ventile (eigene
+Einschätzung). Daher keine Änderung. Beim nächsten Frost prüfen: Hält die
+Küche mit 1,5 l/min das Band? Bleibt das Büro über 21,5 °C? Falls ja, wäre
+EG_09 Büro drosseln der nächste Schritt.
+
 Kontrolle der UG-Kreise am 2026-11-28: Alle Anzeiger stehen auf 0,5–0,6 l/min,
 also wie bei Stand 0. Nichts wurde nachgestellt. Der Temperaturabfall im UG
 seit Stand 0 kommt also nicht daher, dass sich die Ventile verstellt haben.
