@@ -1,0 +1,2 @@
+# Shell scripts must keep LF, or bash fails on \r (core.autocrlf=true here)
+*.sh text eol=lf
