@@ -266,3 +266,94 @@ views:
           {%- endfor %}
 
           ¹ Rauchmelder an der Decke, zeigt eher zu viel.
+
+      # Course since Stand 0 (2026-11-22): daily means from long-term
+      # statistics. Step dates are listed in the markdown card, since the
+      # native statistics-graph cannot draw markers.
+      - type: markdown
+        title: Verlauf seit Stand 0
+        content: |
+          **Schritte** (Details: `docs/HEIZKREISE.md`)
+          1. 28.11. – OG_04 Kinderzimmer 2,5 → 2,0 l/min
+          2. 05.12. – OG_04 Kinderzimmer 2,0 → 1,5 l/min
+          3. 09.12. – EG_06 Küche 1,0 → 1,5 l/min
+
+      - type: statistics-graph
+        title: Außen und Spreizung (Tagesmittel)
+        period: day
+        days_to_show: 45
+        chart_type: line
+        stat_types: [mean]
+        entities:
+          - entity: sensor.heating_ebusd_broadcast_outsidetemp
+            name: Außen
+          - entity: sensor.abgleich_spreizung_heizbetrieb
+            name: Spreizung Heizbetrieb
+
+      - type: statistics-graph
+        title: Kompressorstarts pro Tag
+        period: day
+        days_to_show: 45
+        chart_type: bar
+        stat_types: [change]
+        entities:
+          - entity: sensor.heating_ebusd_hmu_runstatscompressorstarts
+            name: Starts
+
+      - type: statistics-graph
+        title: OG (Tagesmittel)
+        period: day
+        days_to_show: 45
+        chart_type: line
+        stat_types: [mean]
+        entities:
+          - entity: sensor.schlafzimmer_temperatur_temperature
+            name: Schlafzimmer
+          - entity: sensor.gastezimmer_rauchmelder_temperature
+            name: Büro/Gäste
+          - entity: sensor.kinderzimmer_rauchmelder_temperature
+            name: Zimmer weiß
+          - entity: sensor.baby_temperatur_temperature
+            name: Kinderzimmer
+          - entity: sensor.obergeschoss_flur_rauchmelder_temperature
+            name: Flur OG
+          - entity: sensor.badezimmer_temperatur_temperature
+            name: Bad
+
+      - type: statistics-graph
+        title: EG (Tagesmittel)
+        period: day
+        days_to_show: 45
+        chart_type: line
+        stat_types: [mean]
+        entities:
+          - entity: sensor.wohnzimmer_temperatur_temperature
+            name: Wohnzimmer
+          - entity: sensor.esszimmer_temperatur_temperature
+            name: Esszimmer
+          - entity: sensor.gastewc_temperatur_temperature
+            name: WC EG
+          - entity: sensor.kuche_temperatur_temperature
+            name: Küche
+          - entity: sensor.eingang_temperatur_temperature
+            name: Eingang
+          - entity: sensor.buro_temperatur_temperature
+            name: Büro
+          - entity: sensor.kaminzimmer_rauchmelder_temperature
+            name: Kaminzimmer
+
+      - type: statistics-graph
+        title: UG (Tagesmittel)
+        period: day
+        days_to_show: 45
+        chart_type: line
+        stat_types: [mean]
+        entities:
+          - entity: sensor.hobbyraum_rauchmelder_temperature
+            name: Hobby
+          - entity: sensor.waschraum_rauchmelder_temperature
+            name: Waschküche
+          - entity: sensor.bar_temperatur_temperature
+            name: Bar
+          - entity: sensor.sportraum_rauchmelder_temperature
+            name: Sauna
