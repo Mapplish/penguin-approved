@@ -39,7 +39,9 @@ Langfristige Ziele (siehe docs/ARCHITECTURE.md, docs/ROADMAP.md):
     in Kombination mit manchen Ciphern ("Corrupted MAC on input"). 
     Funktionierende Kombi: MACs=umac-128-etm@openssh.com, 
     Ciphers=aes256-gcm@openssh.com (siehe ~/.ssh/config, Host "penguin-pi")
-- **Vor jedem Deploy**: `python scripts/check_config.py` lokal laufen lassen
+- **Vor jedem Deploy**: `scripts/check_config.py` lokal laufen lassen, exakt
+  in der Form aus `.claude/settings.json` (allowlisted). Nackter `python`/
+  `python3` ist in Git Bash der Windows-Store-Stub und hängt ohne Ausgabe
   (prüft YAML-Syntax, doppelte `unique_id`s, und ob selbstdefinierte
   Entity-Referenzen wirklich auf existierende entity_ids zeigen — siehe
   Slugify-Falle unten und `docs/EBUSD_REGISTERS.md`)
@@ -59,8 +61,14 @@ Langfristige Ziele (siehe docs/ARCHITECTURE.md, docs/ROADMAP.md):
   (`sed 's/\r$//'`), sonst meldet ein späteres `git pull` auf dem Pi
   Konflikte wegen reiner Zeilenend-Unterschiede
 
-## Home Assistant MCP-Verbindung
-Claude Code ist über die offizielle HA-Integration "Model Context Protocol 
+## Live-States lesen
+Erste Wahl: `scripts/pi_states.sh <entity_id|prefix*>... [--json]` —
+read-only, allowlisted (keine Rückfrage), sieht **alle** Entities und meldet
+`not found:` bei falschen IDs (fängt die Slugify-Falle). Rohes
+`ssh penguin-pi` nur für Aktionen, die das Script nicht abdeckt (Logs,
+Add-ons, Restart).
+
+Alternativ MCP: Claude Code ist über die offizielle HA-Integration "Model Context Protocol 
 Server" verbunden (Endpoint: http://192.168.178.49:8123/api/mcp, 
 Streamable HTTP, Long-Lived Access Token). Damit lassen sich Entity-States 
 live abfragen, um z.B. Dashboard-Entities vor dem Einbau zu verifizieren.
