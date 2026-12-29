@@ -40,7 +40,7 @@ Langfristige Ziele (siehe docs/ARCHITECTURE.md, docs/ROADMAP.md):
     Funktionierende Kombi: MACs=umac-128-etm@openssh.com, 
     Ciphers=aes256-gcm@openssh.com (siehe ~/.ssh/config, Host "penguin-pi")
 - **Vor jedem Deploy**: `scripts/check_config.py` lokal laufen lassen, exakt
-  in der Form aus `.claude/settings.json` (allowlisted). Nackter `python`/
+  in der Form aus `.claude/settings.local.json` (allowlisted, lokal). Nackter `python`/
   `python3` ist in Git Bash der Windows-Store-Stub und hängt ohne Ausgabe
   (prüft YAML-Syntax, doppelte `unique_id`s, und ob selbstdefinierte
   Entity-Referenzen wirklich auf existierende entity_ids zeigen — siehe

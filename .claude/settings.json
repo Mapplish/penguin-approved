@@ -1,7 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "Bash(PYTHONIOENCODING=utf-8 \"/c/Users/Eric Schünemann/AppData/Local/Python/bin/python.exe\" scripts/check_config.py)",
       "mcp__claude_ai_Gmail__search_threads",
       "Bash(bash scripts/pi_states.sh *)",
       "Bash(scripts/pi_states.sh *)"
